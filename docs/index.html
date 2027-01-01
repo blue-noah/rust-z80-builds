@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>rust-z80-builds - Rust for the Z80, ready to download</title>
+<meta name="description" content="Ready builds of rust-z80, the Rust compiler for the Zilog Z80, for Macs with Apple silicon and for Linux x86-64. Built from the original sources, with no patches.">
+<link rel="canonical" href="https://blue-noah.github.io/rust-z80-builds/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rust-z80-builds - Rust for the Z80, ready to download">
+<meta property="og:description" content="The Rust compiler for the Zilog Z80, for Macs with Apple silicon and for Linux x86-64.">
+<meta property="og:url" content="https://blue-noah.github.io/rust-z80-builds/">
+<meta property="og:image" content="https://blue-noah.github.io/rust-z80-builds/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chip with gold pins and the words: Rust for the Z80, ready to download">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<div class="pins"></div>
+<div class="band"><div class="in">
+<nav aria-label="Pages">
+<a href="https://github.com/blue-noah/rust-z80-builds/releases/latest">Download</a>
+<a href="https://github.com/blue-noah/rust-z80-builds">Source</a>
+</nav>
+<h1>Rust for the Z80, ready to download</h1>
+<p class="lead">The Rust compiler for the Zilog Z80 exists, but its authors publish only the sources. We build it once, for Mac and Linux, so that nobody has to wait an hour. The sources are not changed.</p>
+<div class="who scroll"><table>
+<thead><tr><th scope="col">Who</th><th scope="col">What you can download</th><th scope="col">Rust for the Z80</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rust</th><td>rustc, without the Z80</td><td>No</td></tr>
+<tr><th scope="row">llvm-z80</th><td>clang and the LLVM tools for the Z80, for Mac, Linux and Windows</td><td>No</td></tr>
+<tr><th scope="row">rust-z80</th><td>Only the sources</td><td>Build it yourself</td></tr>
+<tr class="here"><th scope="row">This project</th><td>rustc with the Z80, its libraries and tools, for Mac and Linux</td><td><a href="https://github.com/blue-noah/rust-z80-builds/releases/latest">Yes</a></td></tr>
+</tbody></table></div>
+</div></div>
+<div class="pins"></div>
+</header>
+
+<main>
+<section class="band"><div class="in">
+<h2>Why this exists</h2>
+<p>We write games for the MSX, a home computer of the 1980s with a Z80: <a href="https://github.com/blue-noah/HiraHira">HiraHira</a> and <a href="https://github.com/blue-noah/dinoshark-game">Dinoshark</a>. The same Rust code runs on the web, on the Amiga and on the MSX, so we need Rust on the Z80.</p>
+<p>The official Rust does not know this processor. Two projects add it: <a href="https://github.com/llvm-z80/llvm-z80">llvm-z80</a> teaches it to LLVM, and <a href="https://github.com/llvm-z80/rust-z80">rust-z80</a> puts that LLVM inside Rust. The first has ready downloads, also for Mac and Linux, but with no <code>rustc</code>. The second has none.</p>
+<p>Building rust-z80 means building LLVM too: 66 minutes on our Mac. Here it is done once for each version, and then:</p>
+<ul>
+<li><strong>It takes a download.</strong> A new computer or a CI job is ready at once.</li>
+<li><strong>Everybody has the same compiler.</strong> The version is fixed and the archive is checked by its SHA-256.</li>
+</ul>
+</div></section>
+
+<section class="band muted"><div class="in">
+<h2>How a release is made</h2>
+<ol class="steps">
+<li><b>1. Sources</b>rust-z80 at one fixed commit, <code>09f8570</code>: Rust 1.101 in development, with LLVM 23.1.5.</li>
+<li class="ours"><b>2. Build</b>GitHub Actions builds it on Linux and on a Mac, in about 50 minutes.</li>
+<li><b>3. Parts from llvm-z80</b>The archiver and the arithmetic library, from release <code>llvmz80-23.1.7-r1</code>.</li>
+<li><b>4. Test</b>Each archive is unpacked in another folder and compiles a program for the Z80 and one for the computer.</li>
+</ol>
+<h3>No patches</h3>
+<p>We do not change the compiler, so there are no patches to describe. An error in the compiler is the same here and in the original. Our builds for the <a href="https://blue-noah.github.io/llvm-m68k-builds/">Motorola 68020</a> are different: those have patches.</p>
+<h3>What is in the archive</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Path</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><td><code>bin/rustc</code>, <code>lib/</code></td><td>The compiler, with <code>core</code> and <code>alloc</code> for the Z80 and the standard library for your computer, which build scripts need</td></tr>
+<tr><td><code>bin/elf2rel</code></td><td>Converts LLVM's object files to the format of SDCC's linker</td></tr>
+<tr><td><code>bin/llvm-ar</code></td><td>Opens the library that Rust writes</td></tr>
+<tr><td><code>lib/z80/z80_rt.lib</code></td><td>Multiplications, divisions and the rest that the Z80 has no instruction for</td></tr>
+<tr><td><code>commit</code>, <code>licenses/</code></td><td>The exact version of the sources, and the licenses</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How to use it</h2>
+<p>You also need Cargo, from any recent Rust, and <a href="https://sdcc.sourceforge.net/">SDCC</a> for the linker. We tried these steps on a Mac with SDCC 4.6.</p>
+<h3>1. Download and check</h3>
+<p>On Linux the name ends in <code>x86_64-unknown-linux-gnu</code>.</p>
+<pre><code>name=rust-z80-09f8570-aarch64-apple-darwin
+url=https://github.com/blue-noah/rust-z80-builds/releases/download/09f8570-r1
+curl -fLO "$url/$name.tar.xz" -fLO "$url/SHA256SUMS"
+grep "$name" SHA256SUMS | shasum -a 256 -c -
+tar -xJf "$name.tar.xz"
+Z80=$PWD/$name</code></pre>
+<h3>2. Write a library</h3>
+<p>In <code>Cargo.toml</code>, ask for a static library. Do not set <code>panic</code>: the compiler has its own way for the Z80 and refuses another.</p>
+<pre><code>[package]
+name = "hello"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["staticlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1</code></pre>
+<p>In <code>src/lib.rs</code>:</p>
+<pre><code>#![no_std]
+
+#[panic_handler]
+fn panic(_: &amp;core::panic::PanicInfo) -> ! {
+    loop {}
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn main() {
+    // SAFETY: 0xC000 is RAM on this machine.
+    unsafe { core::ptr::write_volatile(0xC000 as *mut u16, 1983) }
+}</code></pre>
+<h3>3. Compile</h3>
+<pre><code>RUSTC=$Z80/bin/rustc cargo build --release --target z80-unknown-none-elf</code></pre>
+<h3>4. Link</h3>
+<p>Take your object out of the library, convert it and give it to SDCC. Change the two addresses to those of your machine.</p>
+<pre><code>mkdir -p out &amp;&amp; cd out
+$Z80/bin/llvm-ar x ../target/z80-unknown-none-elf/release/libhello.a
+$Z80/bin/elf2rel hello-*.o hello.rel
+sdcc -mz80 --code-loc 0x0200 --data-loc 0xC100 \
+  -L $Z80/lib/z80 -l z80_rt.lib -o hello.ihx hello.rel</code></pre>
+<p>A real example, with a start in assembler and a ROM in banks, is the <a href="https://github.com/blue-noah/HiraHira/blob/main/msx/Makefile">MSX Makefile of HiraHira</a>.</p>
+</div></section>
+
+<section class="band muted"><div class="in">
+<h2>What to know before you trust it</h2>
+<p>llvm-z80 is young. Two errors that can make wrong code were open on 2 January 2027:</p>
+<ul>
+<li><a href="https://github.com/llvm-z80/llvm-z80/issues/179">Issue 179</a>: a read of a global variable can move after a write to it.</li>
+<li><a href="https://github.com/llvm-z80/llvm-z80/issues/183">Issue 183</a>: saving a 16-bit register can spoil its low byte.</li>
+</ul>
+<p>So test what you build. HiraHira plays a recorded game in an MSX emulator, and at the end a number computed from it must be the same as on a Mac. We change version only if that number stays the same.</p>
+<p>Other limits:</p>
+<ul>
+<li>There is no <code>std</code>, only <code>core</code> and <code>alloc</code>.</li>
+<li>There are no builds for Windows, for Macs with Intel or for Linux on ARM.</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Build it yourself</h2>
+<pre><code>git clone https://github.com/blue-noah/rust-z80-builds
+cd rust-z80-builds
+./build.sh ~/rust-z80</code></pre>
+<p>It needs zsh, git, a C++ compiler, CMake, Ninja, Python 3 and Cargo. The repository is not a fork: it has only this script, its test and the CI. To make a release, read <a href="https://github.com/blue-noah/rust-z80-builds#how-to-make-a-release">the README</a>.</p>
+</div></section>
+</main>
+
+<footer class="band muted"><div class="in">
+<p>Not affiliated with the rust-z80, llvm-z80, Rust or LLVM projects. The files of this repository are under the MIT license. The compiler has its own licenses, which are in each archive.</p>
+</div></footer>
+</body>
+</html>

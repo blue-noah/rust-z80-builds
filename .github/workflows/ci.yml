@@ -30,6 +30,13 @@ jobs:
           build=true
           if [ -n "$BASE" ] && git diff --quiet "$BASE...HEAD" -- '*.sh' check .github/workflows; then build=false; fi
           echo "build=$build" | tee -a "$GITHUB_OUTPUT"
+      # The site names the versions that build.sh builds.
+      - run: |
+          commit=$(sed -n 's/^commit=\(.\{7\}\).*/\1/p' build.sh)
+          release=$(sed -n 's/^release_tag=//p' build.sh)
+          for text in "<code>$commit</code>" "rust-z80-$commit-" "download/$commit-r" "<code>$release</code>"; do
+            grep -qF -- "$text" docs/index.html || { echo "::error::docs/index.html does not have $text"; exit 1; }
+          done
       # The name of the tag says the commit that build.sh builds, and the tag is on main.
       - if: github.ref_type == 'tag'
         run: |
