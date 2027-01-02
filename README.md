@@ -1,6 +1,6 @@
 # rust-z80-builds
 
-Unofficial builds of [rust-z80](https://github.com/llvm-z80/rust-z80), the fork of the Rust compiler for the Zilog Z80, which has no binary releases. The sources are built as they are, at a pinned commit, for Linux x86-64 and for Macs with Apple silicon.
+Unofficial builds of [rust-z80](https://github.com/llvm-z80/rust-z80), the fork of the Rust compiler for the Zilog Z80, which has no binary releases. The sources are built as they are, at a pinned commit, for Linux x86-64 and for Macs with Apple silicon. Why it exists and how to use it, step by step: [blue-noah.github.io/rust-z80-builds](https://blue-noah.github.io/rust-z80-builds/).
 
 This repository is not affiliated with the rust-z80, llvm-z80, Rust or LLVM projects.
 
@@ -22,7 +22,7 @@ llvm-z80 is young and has open miscompilations: test what you build.
 
 ## How to make a release
 
-1. In a pull request, change the versions at the top of `build.sh`. CI builds both archives and compiles a small program for the Z80 with each.
+1. In a pull request, change the versions at the top of `build.sh` and in `docs/index.html`. CI builds both archives and compiles a small program for the Z80 with each.
 2. After the merge, push a tag on `main`: the first seven digits of the commit and a revision, as in `09f8570-r1`. CI builds again and publishes the release.
 
 To build on your own computer: `./build.sh <folder>`. It needs zsh, a C++ compiler, CMake, Ninja, Python 3 and Cargo.
